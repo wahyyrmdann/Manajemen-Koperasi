@@ -7,15 +7,13 @@
                 </h2>
                 <p class="text-sm text-gray-500 mt-1">Daftar seluruh item produk yang terdaftar di gudang koperasi.</p>
             </div>
-            {{-- Tombol + Baru: placeholder, form belum aktif --}}
-            <button type="button"
-                title="Formulir data barang belum diaktifkan"
-                class="inline-flex items-center px-4 py-2 bg-blue-700 border border-transparent rounded-lg font-semibold text-xs text-white uppercase tracking-widest hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition ease-in-out duration-150 shadow-sm opacity-90 hover:opacity-100 cursor-pointer">
+            <a href="{{ route('products.create') }}"
+                class="inline-flex items-center px-4 py-2 bg-blue-700 border border-transparent rounded-lg font-semibold text-xs text-white uppercase tracking-widest hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition ease-in-out duration-150 shadow-sm">
                 <svg class="w-4 h-4 me-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                 </svg>
-                + Baru
-            </button>
+                Tambah Barang
+            </a>
         </div>
     </x-slot>
 
