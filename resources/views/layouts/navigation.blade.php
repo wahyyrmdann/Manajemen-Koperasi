@@ -39,6 +39,23 @@
                         <span class="w-2 h-2 rounded-full bg-amber-400"></span>
                         <span>Barang Keluar</span>
                     </a>
+
+                    <!-- Data Master -->
+                    <div class="relative" x-data="{ master: false }" @click.away="master = false">
+                        <button type="button" @click="master = !master"
+                                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 {{ request()->routeIs('products.*', 'suppliers.*', 'members.*') ? 'bg-blue-900/90 text-amber-300 border border-blue-700/60 shadow-inner' : 'text-slate-300 hover:text-white hover:bg-blue-900/40' }}">
+                            <span>Data Master</span>
+                            <svg class="w-3 h-3 transition-transform duration-200" :class="{ 'rotate-180': master }" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                        <div x-show="master" x-transition style="display: none;"
+                             class="absolute left-0 mt-2 w-48 rounded-xl bg-white shadow-xl border border-slate-100 py-1.5 z-50 text-slate-800">
+                            <a href="{{ route('products.index') }}" class="block px-4 py-2 text-xs hover:bg-blue-50 hover:text-blue-900 transition {{ request()->routeIs('products.*') ? 'font-bold text-blue-900' : '' }}">Jenis Barang</a>
+                            <a href="{{ route('suppliers.index') }}" class="block px-4 py-2 text-xs hover:bg-blue-50 hover:text-blue-900 transition {{ request()->routeIs('suppliers.*') ? 'font-bold text-blue-900' : '' }}">Supplier</a>
+                            <a href="{{ route('members.index') }}" class="block px-4 py-2 text-xs hover:bg-blue-50 hover:text-blue-900 transition {{ request()->routeIs('members.*') ? 'font-bold text-blue-900' : '' }}">Anggota</a>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -140,6 +157,10 @@
             <span class="w-2 h-2 rounded-full bg-amber-400"></span>
             <span>Barang Keluar</span>
         </a>
+        <p class="px-3 pt-2 text-[10px] font-semibold uppercase tracking-wider text-slate-400">Data Master</p>
+        <a href="{{ route('products.index') }}" class="block px-3 py-2 rounded-lg text-xs font-semibold {{ request()->routeIs('products.*') ? 'bg-blue-900 text-amber-300' : 'text-slate-300 hover:bg-blue-900/50' }}">Jenis Barang</a>
+        <a href="{{ route('suppliers.index') }}" class="block px-3 py-2 rounded-lg text-xs font-semibold {{ request()->routeIs('suppliers.*') ? 'bg-blue-900 text-amber-300' : 'text-slate-300 hover:bg-blue-900/50' }}">Supplier</a>
+        <a href="{{ route('members.index') }}" class="block px-3 py-2 rounded-lg text-xs font-semibold {{ request()->routeIs('members.*') ? 'bg-blue-900 text-amber-300' : 'text-slate-300 hover:bg-blue-900/50' }}">Anggota</a>
         <div class="border-t border-blue-900/80 pt-2 mt-2">
             <form method="POST" action="{{ route('logout') }}">
                 @csrf

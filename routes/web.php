@@ -3,6 +3,7 @@
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\IncomingTransactionController;
 use App\Http\Controllers\OutgoingTransactionController;
+use App\Http\Controllers\PartnerController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\StockController;
@@ -36,6 +37,15 @@ Route::middleware('auth')->group(function () {
 
     // Daftar Jenis Barang (dari kartu "Total Jenis Barang" di dashboard)
     Route::get('/jenis-barang', [ProductController::class, 'index'])->name('products.index');
+    Route::get('/jenis-barang/create', [ProductController::class, 'create'])->name('products.create');
+    Route::post('/jenis-barang', [ProductController::class, 'store'])->name('products.store');
+
+    // Data Mitra: Supplier (barang masuk) dan Anggota (barang keluar)
+    foreach (['supplier' => ['/supplier', 'suppliers'], 'anggota' => ['/anggota', 'members']] as $type => [$path, $name]) {
+        Route::get($path, [PartnerController::class, 'index'])->defaults('type', $type)->name($name . '.index');
+        Route::get($path . '/create', [PartnerController::class, 'create'])->defaults('type', $type)->name($name . '.create');
+        Route::post($path, [PartnerController::class, 'store'])->defaults('type', $type)->name($name . '.store');
+    }
 
     // Daftar Stok Barang (dari kartu "Total Stok" di dashboard)
     Route::get('/stok-barang', [StockController::class, 'index'])->name('stock.index');
