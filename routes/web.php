@@ -3,7 +3,9 @@
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\IncomingTransactionController;
 use App\Http\Controllers\OutgoingTransactionController;
+use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\StockController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -31,6 +33,12 @@ Route::middleware('auth')->group(function () {
     Route::put('/barang-keluar/{transaction}', [OutgoingTransactionController::class, 'update'])->name('outgoing.update');
     Route::post('/barang-keluar/{transaction}/validate', [OutgoingTransactionController::class, 'validateTransaction'])->name('outgoing.validate');
     Route::post('/barang-keluar/{transaction}/cancel', [OutgoingTransactionController::class, 'cancel'])->name('outgoing.cancel');
+
+    // Daftar Jenis Barang (dari kartu "Total Jenis Barang" di dashboard)
+    Route::get('/jenis-barang', [ProductController::class, 'index'])->name('products.index');
+
+    // Daftar Stok Barang (dari kartu "Total Stok" di dashboard)
+    Route::get('/stok-barang', [StockController::class, 'index'])->name('stock.index');
 
     // Profile
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
