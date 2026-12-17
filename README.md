@@ -11,52 +11,59 @@ Aplikasi ini bertujuan untuk:
 | Fitur | Keterangan | Status |
 |---|---|---|
 | Login | Autentikasi dengan email atau username, dilengkapi pembatasan percobaan login | Tersedia |
-| Data Barang | Tambah, ubah, hapus, dan cari data barang (kode, nama, satuan, stok) | Tersedia |
-| Barang Masuk (Penerimaan) | Pencatatan penerimaan dari supplier; stok bertambah otomatis setelah transaksi divalidasi | Tersedia |
-| Barang Keluar (Pengiriman) | Pencatatan pengeluaran barang ke anggota; stok berkurang otomatis setelah transaksi divalidasi | Tersedia |
+| Dashboard | Ringkasan total jenis barang, total stok, serta jumlah transaksi barang masuk dan keluar yang masih berstatus draft | Tersedia |
+| Data Barang | Tambah dan lihat daftar barang (kode, nama, satuan, stok), dilengkapi pencarian dan filter | Tersedia |
+| Data Mitra | Tambah dan lihat daftar Supplier (untuk barang masuk) dan Anggota (untuk barang keluar) | Tersedia |
+| Barang Masuk (Penerimaan) | Pencatatan penerimaan dari supplier. Transaksi dapat disimpan sebagai draft, diubah selama masih draft, dibatalkan, atau divalidasi sehingga stok bertambah otomatis | Tersedia |
+| Barang Keluar (Pengiriman) | Pencatatan pengeluaran barang ke anggota. Validasi ditolak jika jumlah melebihi stok, dan stok berkurang otomatis setelah transaksi divalidasi | Tersedia |
+| Stok Barang | Daftar stok setiap barang beserta jumlah transaksi masuk dan keluar yang masih draft dan status stok (tersedia, menipis, habis) | Tersedia |
+| Profil | Ubah data profil dan password pengguna | Tersedia |
 
 Peran pengguna:
 - **Admin**: memiliki hak akses penuh dan dapat melihat data penerimaan serta pengeluaran yang dicatat karyawan.
 - **Karyawan**: mencatat barang masuk dan barang keluar sesuai aktivitas harian.
 
+Seeder hanya membuat akun Admin, dan seluruh pengujian pada dokumen STD dijalankan dengan akun Admin.
+
 Alur status transaksi: `draft` → `done` (divalidasi, stok berubah) atau `cancelled` (dibatalkan).
 
 ## Anggota Tim
-- Wahyu Ramadan - Peran
-- Adelia Cyntia Renata - Peran
-- Nazwa Nur Hafizhah - Peran
-- Zalfa Putri Sopyandi - Peran
+- 10241074 - Wahyu Ramadan - Back-end Developer
+- 10241003 - Adelia Cyntia Renata - Back-end Developer
+- 10241056 - Nazwa Nur Hafizhah - Front-end Developer
+- 10241076 - Zalfa Putri Sopyandi - Front-end Developer
 
 ## Teknologi
-- PHP 8.2 atau lebih baru
+- PHP 8.4 atau lebih baru
 - Laravel 12 (dengan Laravel Breeze untuk autentikasi)
 - MySQL
 - Blade (template engine)
 - Tailwind CSS
 - Alpine.js
 - Vite
+- PHPUnit (pengujian otomatis)
 - Composer dan Node.js (npm)
 
 ## Struktur Dokumentasi
 - docs/SDD: Dokumen Software Design Description (desain perangkat lunak).
-- docs/STD: Dokumen Software Testing Document (pengujian perangkat lunak).
+- docs/STD: Dokumen Software Test Description (pengujian perangkat lunak).
 
 ## Struktur Folder Utama
 ```
 app/
   Enums/          Enum peran, tipe mitra, tipe dan status transaksi
-  Http/           Controller, Form Request, dan Middleware
+  Http/           Controller dan Form Request
   Models/         Model Eloquent (User, Partner, Product, StockTransaction, StockTransactionItem)
-  Services/       Logika bisnis transaksi stok
 database/
   migrations/     Skema tabel
   seeders/        Data awal (admin, mitra, dan barang contoh)
 resources/views/  Tampilan Blade
 routes/           Definisi route
+tests/            Pengujian otomatis (Feature dan Unit)
 ```
 
 ## Persiapan
-Pastikan perangkat sudah terpasang **XAMPP** (Apache dan MySQL), **PHP 8.2+**, **Composer**, dan **Node.js**.
+Pastikan perangkat sudah terpasang **XAMPP** (Apache dan MySQL), **PHP 8.4+**, **Composer**, dan **Node.js**.
 
 1. Clone repository, lalu masuk ke folder proyek.
    ```bash
@@ -76,8 +83,15 @@ Pastikan perangkat sudah terpasang **XAMPP** (Apache dan MySQL), **PHP 8.2+**, *
    php artisan key:generate
    ```
    Pada Windows (Command Prompt) gunakan `copy .env.example .env`.
-6. Ubah konfigurasi database pada file `.env`. agar bisa berjalan di lingkungan database local
-  
+6. Ubah konfigurasi database pada file `.env` agar sesuai dengan database lokal. Contoh untuk XAMPP bawaan:
+   ```env
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=manajemen_koperasi
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
 7. Jalankan migrasi dan seeder.
    ```bash
    php artisan migrate --seed
@@ -101,7 +115,18 @@ Seeder membuat satu akun admin untuk keperluan pengembangan:
 
 Akun dapat diubah lewat variabel `ADMIN_EMAIL` dan `ADMIN_PASSWORD` di `.env` sebelum menjalankan seeder. Ganti password bawaan sebelum aplikasi dipakai di luar lingkungan lokal.
 
+## Pengujian
+Pengujian otomatis memakai PHPUnit dengan database SQLite sementara di memori (lihat `phpunit.xml`), sehingga data pada database MySQL tidak terpengaruh.
+
+```bash
+# Menjalankan seluruh pengujian
+php artisan test
+```
+
+Pengujian black box dilakukan secara manual melalui antarmuka aplikasi. Rancangan, hasil pengujian, dan defect yang ditemukan didokumentasikan pada dokumen STD (`docs/STD`).
+
 ## Catatan
 - Seluruh seeder berada dalam satu file `database/seeders/DatabaseSeeder.php`. Jalankan dengan `php artisan db:seed` atau `php artisan migrate:fresh --seed`. Perintah `db:seed --class=AdminSeeder` tidak dapat digunakan.
 - `migrate:fresh` menghapus seluruh tabel beserta datanya. Jangan dijalankan pada data yang masih dibutuhkan.
+- Zona waktu aplikasi masih `UTC` (`config/app.php`), sehingga waktu validasi tampil lebih lambat 8 jam dari WITA. Ubah ke `Asia/Makassar` jika ingin menyesuaikan.
 - Petunjuk instalasi, konfigurasi, dan penggunaan aplikasi akan diperbarui sesuai dengan perkembangan dan kebutuhan proyek.
