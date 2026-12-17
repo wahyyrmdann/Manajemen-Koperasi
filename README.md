@@ -76,15 +76,8 @@ Pastikan perangkat sudah terpasang **XAMPP** (Apache dan MySQL), **PHP 8.2+**, *
    php artisan key:generate
    ```
    Pada Windows (Command Prompt) gunakan `copy .env.example .env`.
-6. Ubah konfigurasi database pada file `.env`.
-   ```env
-   DB_CONNECTION=mysql
-   DB_HOST=127.0.0.1
-   DB_PORT=3306
-   DB_DATABASE=manajemen_koperasi
-   DB_USERNAME=root
-   DB_PASSWORD=
-   ```
+6. Ubah konfigurasi database pada file `.env`. agar bisa berjalan di lingkungan database local
+  
 7. Jalankan migrasi dan seeder.
    ```bash
    php artisan migrate --seed

@@ -71,7 +71,7 @@
         <form method="POST"
               action="{{ $isNew ? route('incoming.store') : route('incoming.update', $transaction) }}"
               id="main-form"
-              @submit="return validateForm()">
+              @submit="if (!validateForm()) $event.preventDefault()">
             @csrf
             @if(!$isNew)
                 @method('PUT')
